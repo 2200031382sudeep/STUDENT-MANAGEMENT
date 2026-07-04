@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Verify OTP</title>
+</head>
+<body>
+
+<h2>Verify OTP</h2>
+
+<input type="email"
+       id="email"
+       placeholder="Enter Email">
+
+<br><br>
+
+<input type="text"
+       id="otp"
+       placeholder="Enter OTP">
+
+<br><br>
+
+<button onclick="verifyOtp()">
+Verify OTP
+</button>
+
+<p id="result"></p>
+
+<script>
+
+async function verifyOtp(){
+
+    let email =
+    document.getElementById("email").value;
+
+    let otp =
+    document.getElementById("otp").value;
+
+    let response =
+    await fetch("/api/auth/verify-otp",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            email:email,
+            otp:otp
+        })
+
+    });
+
+    let data =
+    await response.text();
+
+    document.getElementById("result")
+            .innerHTML=data;
+}
+
+</script>
+
+</body>
+</html>

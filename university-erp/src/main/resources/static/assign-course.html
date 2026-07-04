@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assign Course</title>
+</head>
+<body>
+
+<h2>Assign Course To Teacher</h2>
+
+<input type="number"
+id="teacherId"
+placeholder="Teacher ID">
+
+<br><br>
+
+<input type="number"
+id="courseId"
+placeholder="Course ID">
+
+<br><br>
+
+<button onclick="assignCourse()">
+Assign Course
+</button>
+
+<p id="result"></p>
+
+<script>
+
+async function assignCourse(){
+
+let response =
+await fetch("/api/admin/assign-course",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+teacherId:
+document.getElementById("teacherId").value,
+
+courseId:
+document.getElementById("courseId").value
+
+})
+
+});
+
+let data = await response.text();
+
+document.getElementById("result")
+.innerHTML = data;
+
+}
+
+</script>
+
+</body>
+</html>

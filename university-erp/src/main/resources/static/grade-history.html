@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grade History</title>
+</head>
+<body>
+
+<h2>Grade History</h2>
+
+<button onclick="loadGrades()">
+Load Grades
+</button>
+
+<pre id="result"></pre>
+
+<script>
+
+async function loadGrades(){
+
+let response =
+await fetch('/api/teacher/grades');
+
+let data =
+await response.json();
+
+document.getElementById("result")
+.innerText =
+JSON.stringify(data,null,2);
+
+}
+
+</script>
+
+</body>
+</html>

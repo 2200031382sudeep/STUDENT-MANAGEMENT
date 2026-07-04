@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgot Password Test</title>
+</head>
+<body>
+
+<h2>Forgot Password Test</h2>
+
+<input type="email"
+       id="email"
+       placeholder="Enter Email">
+
+<button onclick="sendOtp()">
+Send OTP
+</button>
+
+<p id="result"></p>
+
+<script>
+
+async function sendOtp(){
+
+    let email =
+    document.getElementById("email").value;
+
+    try{
+
+        let response =
+        await fetch("/api/auth/forgot-password",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                email:email
+            })
+
+        });
+
+        let data =
+        await response.text();
+
+        document.getElementById("result")
+                .innerHTML=data;
+
+    }
+    catch(error){
+
+        document.getElementById("result")
+                .innerHTML="Error";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Enroll Course</title>
+</head>
+<body>
+
+<h2>Enroll Student Into Course</h2>
+
+<input type="number"
+id="studentId"
+placeholder="Student ID">
+
+<br><br>
+
+<input type="number"
+id="courseId"
+placeholder="Course ID">
+
+<br><br>
+
+<button onclick="enrollCourse()">
+Enroll
+</button>
+
+<p id="result"></p>
+
+<script>
+
+async function enrollCourse(){
+
+let response =
+await fetch("/api/admin/enroll-course",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+studentId:
+document.getElementById("studentId").value,
+
+courseId:
+document.getElementById("courseId").value
+
+})
+
+});
+
+let data = await response.text();
+
+document.getElementById("result")
+.innerHTML = data;
+
+}
+
+</script>
+
+</body>
+</html>

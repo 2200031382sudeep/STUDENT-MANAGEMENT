@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Certificate Requests</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>Certificate Requests</h2>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Student ID</th>
+<th>Certificate Type</th>
+<th>Reason</th>
+<th>Status</th>
+<th>Approve</th>
+<th>Reject</th>
+
+</tr>
+
+</thead>
+
+<tbody id="data">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+async function loadRequests(){
+
+try{
+
+let response =
+await fetch(
+"/api/hod/certificate-requests");
+
+let requests =
+await response.json();
+
+let html="";
+
+requests.forEach(r=>{
+
+html += `
+
+<tr>
+
+<td>${r.id}</td>
+
+<td>${r.studentId}</td>
+
+<td>${r.certificateType}</td>
+
+<td>${r.reason}</td>
+
+<td>${r.status}</td>
+
+<td>
+
+<button
+class="btn btn-success btn-sm"
+onclick="approve(${r.id})">
+
+Approve
+
+</button>
+
+</td>
+
+<td>
+
+<button
+class="btn btn-danger btn-sm"
+onclick="rejectRequest(${r.id})">
+
+Reject
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById(
+"data").innerHTML =
+html;
+
+}
+catch(error){
+
+console.log(error);
+
+alert("Unable to load requests");
+
+}
+
+}
+
+async function approve(id){
+
+await fetch(
+"/api/hod/approve-certificate/"+id,
+{
+method:"PUT"
+});
+
+alert("Certificate Approved");
+
+loadRequests();
+
+}
+
+async function rejectRequest(id){
+
+await fetch(
+"/api/hod/reject-certificate/"+id,
+{
+method:"PUT"
+});
+
+alert("Certificate Rejected");
+
+loadRequests();
+
+}
+
+loadRequests();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>View Courses</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>All Courses</h2>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Code</th>
+<th>Name</th>
+<th>Credits</th>
+<th>Teacher</th>
+<th>Seats</th>
+<th>Timing</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="courseTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+async function loadCourses(){
+
+let response =
+await fetch(
+"/api/hod/courses");
+
+let courses =
+await response.json();
+
+let html="";
+
+courses.forEach(course=>{
+
+html += `
+
+<tr>
+
+<td>${course.id}</td>
+
+<td>${course.courseCode}</td>
+
+<td>${course.courseName}</td>
+
+<td>${course.credits}</td>
+
+<td>${course.teacherId}</td>
+
+<td>
+${course.enrolledSeats}
+/
+${course.totalSeats}
+</td>
+
+<td>
+${course.startTime}
+-
+${course.endTime}
+</td>
+
+<td>
+${course.registrationStatus}
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById(
+"courseTable").innerHTML =
+html;
+
+}
+
+loadCourses();
+
+</script>
+
+</body>
+</html>

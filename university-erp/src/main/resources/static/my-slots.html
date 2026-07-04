@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>My Slots</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>My Slots</h2>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Slot ID</th>
+<th>Course ID</th>
+<th>Slot</th>
+<th>Time</th>
+<!-- <th>Seats</th> -->
+<th>Manage</th>
+
+</tr>
+
+</thead>
+
+<tbody id="slots">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+async function loadSlots(){
+
+let teacherId =
+localStorage.getItem(
+"teacherId"
+);
+
+console.log(
+"Teacher ID = ",
+teacherId
+);
+
+if(!teacherId){
+
+alert(
+"Teacher ID not found. Please login again."
+);
+
+window.location =
+"login.html";
+
+return;
+
+}
+
+let response =
+await fetch(
+"/api/teacher/slots/" +
+teacherId
+);
+
+let slots =
+await response.json();
+
+console.log(
+"Slots = ",
+slots
+);
+
+let html="";
+
+slots.forEach(slot=>{
+
+html += `
+
+<tr>
+
+<td>${slot.id}</td>
+
+<td>${slot.courseId}</td>
+
+<td>${slot.slotName}</td>
+
+<td>
+${slot.startTime}
+-
+${slot.endTime}
+</td>
+<!--<td>
+${slot.filledSeats}
+/
+${slot.totalSeats}
+</td>-->
+<td>
+
+<a
+href="manage-slot.html?slotId=${slot.id}"
+class="btn btn-success">
+
+Manage
+
+</a>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById(
+"slots").innerHTML =
+html;
+
+}
+
+loadSlots();
+
+</script>
+
+</body>
+</html>
+```
