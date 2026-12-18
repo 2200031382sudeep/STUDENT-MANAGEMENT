@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+student_management.db
+*.db
+*.sqlite3
+.DS_Store
